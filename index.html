@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shivdhar Das &amp; Bisakha Chowdhury — Wedding Invitation</title>
+  <meta name="description" content="You are cordially invited to the wedding celebrations of Shivdhar Das and Bisakha Chowdhury — Haldi (21 April 2027), Mehandi (22 April 2027), and Wedding (23 April 2027)." />
+  <meta property="og:title" content="Shivdhar Das &amp; Bisakha Chowdhury — Wedding Invitation" />
+  <meta property="og:description" content="21 – 23 April 2027 • Wedding Invitation" />
+  <meta name="theme-color" content="#6B1224" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="is-locked" data-photo-filter="warm">
+  <!-- Floating Petals Canvas -->
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
+
+  <!-- Royal Entrance / Wax-Seal Curtain Reveal -->
+  <div id="curtain-gate" class="curtain-gate" role="dialog" aria-modal="true" aria-label="Wedding invitation cover">
+    <div class="curtain-panel curtain-panel--left" aria-hidden="true">
+      <div class="curtain-mandala curtain-mandala--left"></div>
+    </div>
+    <div class="curtain-panel curtain-panel--right" aria-hidden="true">
+      <div class="curtain-mandala curtain-mandala--right"></div>
+    </div>
+
+    <div class="gate-card">
+      <div class="gate-arch-frame">
+        <p class="gate-blessing" data-bind="blessingLine">॥ श्री गणेशाय नमः ॥</p>
+        <p class="gate-kicker">Shubh Vivah Invitation</p>
+
+        <div class="gate-seal-wrap">
+          <button id="open-invite-btn" class="wax-seal" type="button" aria-label="Open wedding invitation">
+            <span class="wax-seal__ring"></span>
+            <span class="wax-seal__monogram" data-bind="monogram">S &amp; B</span>
+            <span class="wax-seal__tap">Tap to Open</span>
+          </button>
+        </div>
+
+        <h1 class="gate-names">
+          <span data-bind="bride">Shivdhar Das</span>
+          <span class="gate-amp">&amp;</span>
+          <span data-bind="groom">Bisakha Chowdhury</span>
+        </h1>
+        <p class="gate-date" data-bind="datesSummary">21 – 23 April 2027</p>
+        <button id="open-invite-cta" class="btn btn--gold-outline" type="button">
+          Open Invitation
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header id="site-header" class="site-header" aria-label="Primary navigation">
+    <div class="container header-inner">
+      <a href="#hero" class="brand-monogram" data-bind="monogram">S &amp; B</a>
+
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#invitation">Invitation</a>
+        <a href="#moments">Moments</a>
+        <a href="#countdown">Countdown</a>
+        <a href="#events">Events</a>
+        <a href="#venue">Venue</a>
+      </nav>
+
+      <button id="music-toggle" class="music-btn" type="button" aria-pressed="false" aria-label="Toggle ambient music">
+        <span class="music-bars" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <span class="music-label">Music Off</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section id="hero" class="hero section">
+      <div class="container hero-inner">
+        <div class="jharokha-card reveal">
+          <!-- Decorative Corner Filigree SVG -->
+          <svg class="corner-ornament corner-ornament--tl" viewBox="0 0 80 80" aria-hidden="true">
+            <path d="M4 76 C4 34, 34 4, 76 4 M14 76 C14 40, 40 14, 76 14 M22 22 C28 16, 38 16, 42 24 C34 26, 26 34, 24 42 C16 38, 16 28, 22 22 Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          <svg class="corner-ornament corner-ornament--tr" viewBox="0 0 80 80" aria-hidden="true">
+            <path d="M4 76 C4 34, 34 4, 76 4 M14 76 C14 40, 40 14, 76 14 M22 22 C28 16, 38 16, 42 24 C34 26, 26 34, 24 42 C16 38, 16 28, 22 22 Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+
+          <!-- Sacred Lotus & Arch Crest -->
+          <div class="crest-svg-wrap" aria-hidden="true">
+            <svg class="lotus-crest" viewBox="0 0 220 90" fill="none">
+              <path d="M10 72 Q65 68 95 45 Q110 22 110 12 Q110 22 125 45 Q155 68 210 72" stroke="currentColor" stroke-width="1.2" opacity="0.7"/>
+              <path d="M110 18 C119 32, 122 46, 110 58 C98 46, 101 32, 110 18 Z" stroke="currentColor" stroke-width="1.4" fill="rgba(212,175,55,0.16)"/>
+              <path d="M110 58 C95 52, 85 38, 90 25 C100 32, 106 44, 110 58 Z" stroke="currentColor" stroke-width="1.2" fill="rgba(212,175,55,0.1)"/>
+              <path d="M110 58 C125 52, 135 38, 130 25 C120 32, 114 44, 110 58 Z" stroke="currentColor" stroke-width="1.2" fill="rgba(212,175,55,0.1)"/>
+              <path d="M110 58 C84 58, 72 48, 74 36 C86 40, 98 48, 110 58 Z" stroke="currentColor" stroke-width="1.1"/>
+              <path d="M110 58 C136 58, 148 48, 146 36 C134 40, 122 48, 110 58 Z" stroke="currentColor" stroke-width="1.1"/>
+              <circle cx="110" cy="67" r="3" fill="currentColor"/>
+              <circle cx="92" cy="67" r="1.8" fill="currentColor" opacity="0.7"/>
+              <circle cx="128" cy="67" r="1.8" fill="currentColor" opacity="0.7"/>
+            </svg>
+          </div>
+
+          <p class="hero-blessing" data-bind="blessingLine">॥ श्री गणेशाय नमः ॥</p>
+          <p class="hero-intro" data-bind="introText">
+            Together with our families, we joyfully invite you to celebrate the union of
+          </p>
+
+          <div class="hero-portrait-frame">
+            <img id="hero-couple-photo" src="brideGroom/pic2.jpeg" alt="Shivdhar Das and Bisakha Chowdhury smiling together" />
+          </div>
+
+          <div class="couple-lockup">
+            <div class="couple-member">
+              <span class="role-tag">Bride</span>
+              <h2 class="couple-name" data-bind="bride">Shivdhar Das</h2>
+            </div>
+
+            <div class="couple-ampersand" aria-hidden="true">
+              <span>&amp;</span>
+            </div>
+
+            <div class="couple-member">
+              <span class="role-tag">Groom</span>
+              <h2 class="couple-name" data-bind="groom">Bisakha Chowdhury</h2>
+            </div>
+          </div>
+
+          <div class="hero-divider" aria-hidden="true">
+            <span></span>
+            <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2Z"/></svg>
+            <span></span>
+          </div>
+
+          <p class="hero-date-banner">
+            <span class="date-label">Save the Dates</span>
+            <strong data-bind="datesSummary">21 – 23 April 2027</strong>
+          </p>
+
+          <div class="hero-actions">
+            <a href="#events" class="btn btn--primary">View Celebrations</a>
+            <button id="save-all-calendar" class="btn btn--secondary" type="button">Add Wedding to Calendar</button>
+          </div>
+        </div>
+
+        <a href="#invitation" class="scroll-cue" aria-label="Scroll to invitation details">
+          <span>Scroll to Explore</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- Warm Invitation Message -->
+    <section id="invitation" class="section section--tinted">
+      <div class="container">
+        <div class="invitation-letter reveal">
+          <p class="section-eyebrow">Cordial Invitation</p>
+          <h2 class="section-title">Two Hearts, One Sacred Journey</h2>
+          <p class="letter-body">
+            With the grace of the Almighty and the love of our elders, we are stepping into a lifetime of togetherness.
+            Your presence, warmth, and blessings are the greatest gift we could ask for as we celebrate three days of
+            turmeric, music, henna, and sacred vows.
+          </p>
+
+          <figure class="invitation-banner">
+            <img src="images/hero-mandap.jpg" alt="Royal sandstone wedding mandap adorned with marigold, jasmine, and crimson rose garlands illuminated by glowing brass diyas" loading="eager" />
+          </figure>
+
+          <div class="mini-timeline" aria-label="Celebration dates overview">
+            <div class="mini-pill">
+              <span class="mini-pill__day">21 Apr 2027</span>
+              <span class="mini-pill__name">Haldi</span>
+            </div>
+            <div class="mini-pill">
+              <span class="mini-pill__day">22 Apr 2027</span>
+              <span class="mini-pill__name">Mehandi</span>
+            </div>
+            <div class="mini-pill mini-pill--featured">
+              <span class="mini-pill__day">23 Apr 2027</span>
+              <span class="mini-pill__name">Wedding</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Couple Moments Gallery -->
+    <section id="moments" class="section">
+      <div class="container">
+        <div class="moments-booklet reveal">
+          <svg class="corner-ornament corner-ornament--tl" viewBox="0 0 80 80" aria-hidden="true">
+            <path d="M4 76 C4 34, 34 4, 76 4 M14 76 C14 40, 40 14, 76 14 M22 22 C28 16, 38 16, 42 24 C34 26, 26 34, 24 42 C16 38, 16 28, 22 22 Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          <svg class="corner-ornament corner-ornament--tr" viewBox="0 0 80 80" aria-hidden="true">
+            <path d="M4 76 C4 34, 34 4, 76 4 M14 76 C14 40, 40 14, 76 14 M22 22 C28 16, 38 16, 42 24 C34 26, 26 34, 24 42 C16 38, 16 28, 22 22 Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+
+          <div class="section-header">
+            <p class="section-eyebrow">Shivdhar &amp; Bisakha</p>
+            <h2 class="section-title">Captured Moments</h2>
+            <p class="section-subtitle">Framed memories woven into our wedding keepsake</p>
+
+            <div class="filter-bar" role="group" aria-label="Portrait tone filter">
+              <button type="button" class="filter-pill is-active" data-filter="warm" aria-pressed="true">Royal Warmth</button>
+              <button type="button" class="filter-pill" data-filter="golden" aria-pressed="false">Golden Glow</button>
+              <button type="button" class="filter-pill" data-filter="classic" aria-pressed="false">Classic Ivory</button>
+            </div>
+          </div>
+
+          <div id="moments-grid" class="moments-grid">
+            <!-- Populated from INVITE_CONFIG.couplePhotos in script.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Countdown Section -->
+    <section id="countdown" class="section section--royal">
+      <div class="container countdown-wrap reveal">
+        <p class="section-eyebrow section-eyebrow--gold">Counting Every Moment</p>
+        <h2 class="section-title section-title--light">Until We Say &ldquo;Forever&rdquo;</h2>
+
+        <div id="countdown-grid" class="countdown-grid" role="timer" aria-live="polite">
+          <div class="time-box">
+            <span id="cd-days" class="time-value">00</span>
+            <span class="time-unit">Days</span>
+          </div>
+          <div class="time-box">
+            <span id="cd-hours" class="time-value">00</span>
+            <span class="time-unit">Hours</span>
+          </div>
+          <div class="time-box">
+            <span id="cd-minutes" class="time-value">00</span>
+            <span class="time-unit">Minutes</span>
+          </div>
+          <div class="time-box">
+            <span id="cd-seconds" class="time-value">00</span>
+            <span class="time-unit">Seconds</span>
+          </div>
+        </div>
+        <p id="countdown-status" class="countdown-status"></p>
+      </div>
+    </section>
+
+    <!-- Events Schedule Section -->
+    <section id="events" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow">The Celebrations</p>
+          <h2 class="section-title">Wedding Itinerary</h2>
+          <p class="section-subtitle">Three auspicious days of traditions, colors, and heartfelt moments</p>
+        </div>
+
+        <div id="events-grid" class="events-grid">
+          <!-- Populated cleanly from INVITE_CONFIG in script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Venue Section -->
+    <section id="venue" class="section section--tinted">
+      <div class="container">
+        <div class="venue-card reveal">
+          <div class="venue-card__ornament" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="48" height="48">
+              <path d="M32 6C21 6 12 15 12 26c0 14 20 32 20 32s20-18 20-32C52 15 43 6 32 6zm0 27a7 7 0 1 1 0-14 7 7 0 0 1 0 14z" fill="none" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </div>
+          <p class="section-eyebrow">Where We Celebrate</p>
+          <h2 class="section-title" data-bind="venueName">The Royal Heritage Courtyard</h2>
+          <p class="venue-address">
+            <span data-bind="venueLine1">Grand Celebration Lawn &amp; Mandap</span><br />
+            <span data-bind="venueCity">Update City &amp; Address in config.js</span>
+          </p>
+          <p class="venue-note" data-bind="hospitalityNote">
+            Valet parking and guest welcome refreshments will be available at the main gate.
+          </p>
+          <div class="venue-actions">
+            <a id="maps-link" class="btn btn--primary" href="https://maps.google.com/?q=India" target="_blank" rel="noopener noreferrer">
+              Open in Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="photo-lightbox" class="photo-lightbox" aria-label="Couple photo viewer">
+    <div class="lightbox-inner">
+      <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close photo">&times;</button>
+      <img id="lightbox-img" src="" alt="" />
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-monogram" data-bind="monogram">S &amp; B</p>
+      <p class="footer-names">
+        <span data-bind="bride">Shivdhar Das</span> &amp; <span data-bind="groom">Bisakha Chowdhury</span>
+      </p>
+      <p class="footer-hashtag" data-bind="hashtag">#ShivdharWedsBisakha</p>
+      <p class="footer-closing">We look forward to celebrating with you!</p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
